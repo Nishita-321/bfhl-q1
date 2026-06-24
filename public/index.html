@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hierarchy Builder · /bfhl</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="stylesheet" href="index.css" />
+</head>
+<body>
+    <div class="aurora"></div>
+
+    <main class="wrap">
+        <header class="hero">
+            <div>
+                <h1>Hierarchy Builder</h1>
+                <p class="sub">POST node edges like <code>A-&gt;B</code> &mdash; get trees, cycles &amp; insights from <code>/bfhl</code>.</p>
+            </div>
+        </header>
+
+        <section class="credit">
+            Created by <b>Nishita Garg</b> &middot; Roll Number <b>2310990588</b> &middot; Chitkara University
+        </section>
+
+        <section class="panel">
+            <div class="panel-head">
+                <label for="input">Node edges</label>
+                <span class="hint">one per line or comma-separated</span>
+            </div>
+            <textarea id="input" spellcheck="false" placeholder="A->B&#10;A->C&#10;B->D&#10;X->Y  Y->Z  Z->X"></textarea>
+            <div class="controls">
+                <button id="submit" class="primary">
+                    <span class="btn-label">Process</span>
+                </button>
+                <button id="sample" class="ghost">Load sample</button>
+                <button id="clear" class="ghost">Clear</button>
+                <span id="status" class="status"></span>
+            </div>
+        </section>
+
+        <section id="error" class="error hidden"></section>
+
+        <section id="results" class="results hidden">
+            <div class="summary-cards" id="summary"></div>
+
+            <div class="section-head">
+                <h2>Hierarchies</h2>
+                <div class="view-toggle">
+                    <button data-view="graph" class="active">Graph</button>
+                    <button data-view="text">Text</button>
+                </div>
+            </div>
+            <div id="hierarchies" class="hier-grid"></div>
+
+            <div class="lists">
+                <div class="list-box">
+                    <h3>Invalid entries <span id="invalid-count" class="count"></span></h3>
+                    <div id="invalid" class="chips"></div>
+                </div>
+                <div class="list-box">
+                    <h3>Duplicate edges <span id="dup-count" class="count"></span></h3>
+                    <div id="duplicates" class="chips"></div>
+                </div>
+            </div>
+
+            <details class="raw">
+                <summary>
+                    <span>Raw JSON response</span>
+                    <button id="copy" class="ghost small">Copy</button>
+                </summary>
+                <pre id="raw"></pre>
+            </details>
+        </section>
+
+        <footer class="foot">Chitkara Full Stack Challenge · Round 1</footer>
+    </main>
+
+    <script src="index.js"></script>
+</body>
+</html>
